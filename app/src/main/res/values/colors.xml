@@ -73,6 +73,8 @@
     <color name="accent">@color/system_orange</color>
     <color name="accent_light">@color/system_orange_light</color>
     <color name="accent_dark">@color/system_orange_dark</color>
+    <color name="accent_glow">#40FF9F0A</color>
+    <color name="accent_glass">#2DFF9F0A</color>
     
     <color name="background">@color/system_grouped_background</color>
     <color name="surface">@color/system_background</color>
@@ -96,6 +98,19 @@
     <color name="glass_border_green">#4034C759</color>
     <color name="glass_border_red">#40FF3B30</color>
     <color name="glass_border_purple">#40AF52DE</color>
+    <color name="glass_border_cyan">#4030B0C7</color>
+
+    <!-- Secondary Accents -->
+    <color name="cyan_accent">@color/system_teal</color>
+    <color name="cyan_glass">#2030B0C7</color>
+    <color name="blue_accent">@color/system_blue</color>
+    <color name="blue_glass">#20007AFF</color>
+    <color name="purple_accent">@color/system_purple</color>
+    <color name="purple_glass">#20AF52DE</color>
+    <color name="emerald_accent">@color/system_green</color>
+    <color name="emerald_glass">#2034C759</color>
+    <color name="rose_accent">@color/system_red</color>
+    <color name="rose_glass">#20FF3B30</color>
     
     <!-- Lap colours - Apple-style vibrant but not garish -->
     <color name="lap_1">@color/system_blue</color>

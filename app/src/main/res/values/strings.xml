@@ -64,7 +64,7 @@
     <string name="pref_auto_lap_summary">Automatically end a lap when you return to the starting point</string>
     <string name="pref_geofence_radius">Geofence radius (m)</string>
     <string name="pref_download_map">Download offline map</string>
-    <string name="pref_download_map_summary">Cache OSM tiles for 5 km around your current location</string>
+    <string name="pref_download_map_summary">Cache map &amp; satellite tiles around your location for 100% offline use</string>
 
     <!-- Export -->
     <string name="export_csv">Export CSV</string>

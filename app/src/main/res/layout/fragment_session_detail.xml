@@ -2,13 +2,12 @@
 <androidx.core.widget.NestedScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/background"
     android:fillViewport="true"
     android:clipToPadding="false"
-    android:paddingBottom="32dp">
+    android:paddingBottom="36dp">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
@@ -30,7 +29,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 style="@style/TextAppearance.ShameTracker.SectionTitle"
-                android:text="SESSION SUMMARY"
+                android:text="RUN SUMMARY"
                 android:textColor="@color/system_blue" />
 
             <TextView
@@ -38,16 +37,16 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Run Detail"
-                style="@style/TextAppearance.ShameTracker.LargeTitle"
-                android:layout_marginTop="8dp" />
+                style="@style/TextAppearance.ShameTracker.Title1"
+                android:layout_marginTop="4dp" />
         </LinearLayout>
 
-        <!-- ── Hero Metrics Card ── -->
+        <!-- ── Run-Level Stats Bento Card ── -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardMetrics"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="14dp"
             style="@style/Widget.ShameTracker.SectionCard"
             app:layout_constraintTop_toBottomOf="@id/headerDetail"
             app:layout_constraintStart_toStartOf="parent"
@@ -57,9 +56,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="20dp">
+                android:padding="16dp">
 
-                <!-- 3 Columns: Distance, Duration, Laps -->
+                <!-- Row 1: Distance, Duration, Avg Pace -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -67,7 +66,6 @@
                     android:baselineAligned="false"
                     android:weightSum="3">
 
-                    <!-- Distance -->
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
@@ -86,19 +84,17 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="0.00 km"
-                            style="@style/TextAppearance.ShameTracker.LargeMetric"
+                            style="@style/TextAppearance.ShameTracker.Title3"
                             android:layout_marginTop="4dp" />
                     </LinearLayout>
 
-                    <!-- Divider -->
                     <View
                         android:layout_width="1dp"
-                        android:layout_height="40dp"
+                        android:layout_height="36dp"
                         android:layout_gravity="center_vertical"
                         android:background="@color/separator_opaque"
                         android:alpha="0.3" />
 
-                    <!-- Duration -->
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
@@ -117,19 +113,214 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="00:00"
-                            style="@style/TextAppearance.ShameTracker.LargeMetric"
+                            style="@style/TextAppearance.ShameTracker.Title3"
                             android:layout_marginTop="4dp" />
                     </LinearLayout>
 
-                    <!-- Divider -->
                     <View
                         android:layout_width="1dp"
-                        android:layout_height="40dp"
+                        android:layout_height="36dp"
                         android:layout_gravity="center_vertical"
                         android:background="@color/separator_opaque"
                         android:alpha="0.3" />
 
-                    <!-- Laps -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:gravity="center">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            style="@style/TextAppearance.ShameTracker.MetricLabel"
+                            android:text="AVG PACE" />
+
+                        <TextView
+                            android:id="@+id/tvDetailAvgPace"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="--:-- /km"
+                            style="@style/TextAppearance.ShameTracker.Title3"
+                            android:textColor="@color/system_blue"
+                            android:layout_marginTop="4dp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Horizontal Divider -->
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginVertical="12dp"
+                    android:background="@color/separator_opaque"
+                    android:alpha="0.25" />
+
+                <!-- Row 2: Best Pace, Avg Speed, Calories -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:baselineAligned="false"
+                    android:weightSum="3">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:gravity="center">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            style="@style/TextAppearance.ShameTracker.MetricLabel"
+                            android:text="BEST PACE" />
+
+                        <TextView
+                            android:id="@+id/tvDetailBestPace"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="--:-- /km"
+                            style="@style/TextAppearance.ShameTracker.Headline"
+                            android:textColor="@color/system_green"
+                            android:layout_marginTop="4dp" />
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="1dp"
+                        android:layout_height="30dp"
+                        android:layout_gravity="center_vertical"
+                        android:background="@color/separator_opaque"
+                        android:alpha="0.3" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:gravity="center">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            style="@style/TextAppearance.ShameTracker.MetricLabel"
+                            android:text="AVG SPEED" />
+
+                        <TextView
+                            android:id="@+id/tvDetailAvgSpeed"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="0.0 km/h"
+                            style="@style/TextAppearance.ShameTracker.Headline"
+                            android:layout_marginTop="4dp" />
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="1dp"
+                        android:layout_height="30dp"
+                        android:layout_gravity="center_vertical"
+                        android:background="@color/separator_opaque"
+                        android:alpha="0.3" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:gravity="center">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            style="@style/TextAppearance.ShameTracker.MetricLabel"
+                            android:text="CALORIES" />
+
+                        <TextView
+                            android:id="@+id/tvDetailCalories"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="0 kcal"
+                            style="@style/TextAppearance.ShameTracker.Headline"
+                            android:textColor="@color/system_orange"
+                            android:layout_marginTop="4dp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Horizontal Divider -->
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginVertical="12dp"
+                    android:background="@color/separator_opaque"
+                    android:alpha="0.25" />
+
+                <!-- Row 3: Steps, Cadence, Laps -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:baselineAligned="false"
+                    android:weightSum="3">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:gravity="center">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            style="@style/TextAppearance.ShameTracker.MetricLabel"
+                            android:text="STEPS" />
+
+                        <TextView
+                            android:id="@+id/tvDetailSteps"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="0"
+                            style="@style/TextAppearance.ShameTracker.Headline"
+                            android:layout_marginTop="4dp" />
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="1dp"
+                        android:layout_height="30dp"
+                        android:layout_gravity="center_vertical"
+                        android:background="@color/separator_opaque"
+                        android:alpha="0.3" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:gravity="center">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            style="@style/TextAppearance.ShameTracker.MetricLabel"
+                            android:text="CADENCE" />
+
+                        <TextView
+                            android:id="@+id/tvDetailCadence"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="0 spm"
+                            style="@style/TextAppearance.ShameTracker.Headline"
+                            android:layout_marginTop="4dp" />
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="1dp"
+                        android:layout_height="30dp"
+                        android:layout_gravity="center_vertical"
+                        android:background="@color/separator_opaque"
+                        android:alpha="0.3" />
+
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
@@ -148,14 +339,12 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="1"
-                            style="@style/TextAppearance.ShameTracker.LargeMetric"
-                            android:textColor="@color/system_orange"
+                            style="@style/TextAppearance.ShameTracker.Headline"
+                            android:textColor="@color/system_purple"
                             android:layout_marginTop="4dp" />
                     </LinearLayout>
-
                 </LinearLayout>
 
-                <!-- Hidden/backwards-compatible TextView for legacy tvDetailStats -->
                 <TextView
                     android:id="@+id/tvDetailStats"
                     android:layout_width="match_parent"
@@ -164,29 +353,124 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- ── Map View ── -->
+        <!-- ── Apple Maps-Style Route Map Card ── -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardMapContainer"
             android:layout_width="match_parent"
-            android:layout_height="280dp"
-            android:layout_marginTop="16dp"
+            android:layout_height="320dp"
+            android:layout_marginTop="14dp"
             style="@style/Widget.ShameTracker.GlassCard"
             app:layout_constraintTop_toBottomOf="@id/cardMetrics"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent">
 
-            <org.osmdroid.views.MapView
-                android:id="@+id/mapView"
+            <FrameLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent" />
+                android:layout_height="match_parent">
+
+                <org.osmdroid.views.MapView
+                    android:id="@+id/mapView"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent" />
+
+                <!-- Floating Top-Left: Route Color Mode (Pace vs Laps) -->
+                <TextView
+                    android:id="@+id/btnRouteMode"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="top|start"
+                    android:layout_margin="12dp"
+                    android:background="@drawable/bg_map_pill"
+                    android:paddingHorizontal="14dp"
+                    android:paddingVertical="7dp"
+                    android:text="Color: Pace"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/label_primary"
+                    android:elevation="4dp" />
+
+                <!-- Floating Top-Right: Map Style (Map vs Satellite) -->
+                <TextView
+                    android:id="@+id/btnMapStyle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="top|end"
+                    android:layout_margin="12dp"
+                    android:background="@drawable/bg_map_pill"
+                    android:paddingHorizontal="14dp"
+                    android:paddingVertical="7dp"
+                    android:text="Map"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/system_blue"
+                    android:elevation="4dp" />
+
+                <!-- Floating Bottom-Left: Live Playback HUD -->
+                <LinearLayout
+                    android:id="@+id/layoutPlaybackHud"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="bottom|start"
+                    android:layout_margin="12dp"
+                    android:background="@drawable/bg_map_pill"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:paddingHorizontal="14dp"
+                    android:paddingVertical="7dp"
+                    android:elevation="4dp"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:id="@+id/tvHudPace"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="5:12 /km"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/system_green" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text=" · "
+                        android:textSize="12sp"
+                        android:textColor="@color/label_tertiary" />
+
+                    <TextView
+                        android:id="@+id/tvHudDist"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0.00 km"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/label_primary" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text=" · "
+                        android:textSize="12sp"
+                        android:textColor="@color/label_tertiary" />
+
+                    <TextView
+                        android:id="@+id/tvHudLap"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Lap 1"
+                        android:textSize="12sp"
+                        android:textColor="@color/system_orange"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+            </FrameLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- ── Replay Controls ── -->
+        <!-- ── Pace Gradient Legend Bar ── -->
         <com.google.android.material.card.MaterialCardView
-            android:id="@+id/replayControls"
+            android:id="@+id/cardPaceLegend"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="10dp"
             style="@style/Widget.ShameTracker.GlassCard.Subtle"
             app:layout_constraintTop_toBottomOf="@id/cardMapContainer"
             app:layout_constraintStart_toStartOf="parent"
@@ -195,27 +479,90 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="10dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        android:id="@+id/tvPaceSlower"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Slower"
+                        android:textSize="11sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/system_red" />
+
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="8dp"
+                        android:layout_weight="1"
+                        android:layout_marginHorizontal="10dp"
+                        android:background="@drawable/bg_pace_gradient" />
+
+                    <TextView
+                        android:id="@+id/tvPaceFaster"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Faster"
+                        android:textSize="11sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/system_green" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvLegendCaption"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="4dp"
+                    android:text="Green = pace increased · Red = pace decreased"
+                    style="@style/TextAppearance.ShameTracker.Caption2"
+                    android:textColor="@color/label_tertiary" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- ── Replay Controls ── -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/replayControls"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            style="@style/Widget.ShameTracker.SectionCard"
+            app:layout_constraintTop_toBottomOf="@id/cardPaceLegend"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
                 android:orientation="horizontal"
                 android:gravity="center_vertical"
-                android:paddingHorizontal="16dp"
-                android:paddingVertical="12dp">
+                android:paddingHorizontal="12dp"
+                android:paddingVertical="10dp">
 
                 <ImageButton
                     android:id="@+id/btnReplayPlay"
-                    android:layout_width="44dp"
-                    android:layout_height="44dp"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
                     android:background="@android:color/transparent"
-                    android:src="@android:drawable/ic_media_play"
+                    android:src="@drawable/ic_play_arrow"
                     android:contentDescription="Play replay"
                     android:scaleType="centerInside"
-                    android:tint="@color/system_blue" />
+                    app:tint="@color/system_blue" />
 
                 <SeekBar
                     android:id="@+id/seekReplay"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:layout_marginHorizontal="16dp"
+                    android:max="1000"
+                    android:layout_marginHorizontal="8dp"
                     android:thumb="@drawable/seekbar_thumb"
                     android:progressTint="@color/system_blue"
                     android:progressBackgroundTint="@color/system_gray5" />
@@ -225,8 +572,68 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     style="@style/TextAppearance.ShameTracker.Caption1"
-                    android:textColor="@color/label_tertiary"
-                    android:text="0:00" />
+                    android:textColor="@color/label_secondary"
+                    android:layout_marginEnd="8dp"
+                    android:text="00:00 / 00:00" />
+
+                <TextView
+                    android:id="@+id/btnReplaySpeed"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="2x"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/system_blue"
+                    android:background="@color/system_fill"
+                    android:paddingHorizontal="10dp"
+                    android:paddingVertical="5dp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- ── Pace Over Run Chart Card ── -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardPaceChart"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            style="@style/Widget.ShameTracker.SectionCard"
+            app:layout_constraintTop_toBottomOf="@id/replayControls"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="8dp">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        style="@style/TextAppearance.ShameTracker.SectionTitle"
+                        android:text="PACE TREND (MIN / KM)" />
+
+                    <TextView
+                        android:id="@+id/tvPaceChartNote"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        style="@style/TextAppearance.ShameTracker.Caption2"
+                        android:textColor="@color/label_tertiary"
+                        android:text="Lower = Faster" />
+                </LinearLayout>
+
+                <com.github.mikephil.charting.charts.LineChart
+                    android:id="@+id/lineChartPace"
+                    android:layout_width="match_parent"
+                    android:layout_height="180dp" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
@@ -236,46 +643,46 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:minHeight="200dp"
-            style="@style/Widget.ShameTracker.GlassCard"
-            app:layout_constraintTop_toBottomOf="@id/replayControls"
+            style="@style/Widget.ShameTracker.SectionCard"
+            app:layout_constraintTop_toBottomOf="@id/cardPaceChart"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintBottom_toBottomOf="parent">
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
+                android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:padding="16dp">
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_vertical"
-                android:layout_marginBottom="12dp">
-
-                <TextView
-                    android:layout_width="0dp"
+                <LinearLayout
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    style="@style/TextAppearance.ShameTracker.SectionTitle"
-                    android:text="LAP BREAKDOWN" />
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="10dp">
 
-                <TextView
-                    android:layout_width="wrap_content"
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        style="@style/TextAppearance.ShameTracker.SectionTitle"
+                        android:text="LAP BREAKDOWN" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        style="@style/TextAppearance.ShameTracker.Caption2"
+                        android:text="DIST · TIME · PACE" />
+                </LinearLayout>
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvDetailLaps"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    style="@style/TextAppearance.ShameTracker.Caption2"
-                    android:text="DIST · TIME · PACE" />
-            </LinearLayout>
-
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/rvDetailLaps"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:clipToPadding="false"
-                android:paddingBottom="8dp" />
+                    android:nestedScrollingEnabled="false"
+                    android:clipToPadding="false"
+                    android:paddingBottom="4dp" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 

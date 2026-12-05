@@ -9,6 +9,7 @@ import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.shame.tracker.R
 import com.shame.tracker.data.db.entity.Session
+import com.shame.tracker.util.AppleMapHelper
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -22,6 +23,7 @@ class SessionCardAdapter(
         val tvLaps: TextView = view.findViewById(R.id.tvLaps)
         val tvDistance: TextView = view.findViewById(R.id.tvDistance)
         val tvDuration: TextView = view.findViewById(R.id.tvDuration)
+        val tvAvgPace: TextView? = view.findViewById(R.id.tvAvgPace)
         var currentSession: Session? = null
 
         init {
@@ -47,6 +49,10 @@ class SessionCardAdapter(
         val m = totalSecs / 60
         val s = totalSecs % 60
         holder.tvDuration.text = String.format(Locale.getDefault(), "%02d:%02d", m, s)
+
+        val distKm = session.totalDistanceMeters / 1000.0
+        val avgPaceSec = if (distKm > 0.02 && totalSecs > 0) totalSecs.toDouble() / distKm else 0.0
+        holder.tvAvgPace?.text = AppleMapHelper.formatPace(avgPaceSec)
     }
 }
 

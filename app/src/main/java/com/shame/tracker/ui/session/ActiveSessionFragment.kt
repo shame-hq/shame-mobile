@@ -27,12 +27,12 @@ import com.shame.tracker.data.db.entity.GpsPoint
 import com.shame.tracker.data.db.entity.Lap
 import com.shame.tracker.data.model.TrackingState
 import com.shame.tracker.service.TrackingService
+import com.shame.tracker.util.AppleMapHelper
 import com.shame.tracker.util.LapColors
 import com.shame.tracker.util.SatelliteZone
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 import org.osmdroid.config.Configuration
-import org.osmdroid.tileprovider.tilesource.TileSourceFactory
 import org.osmdroid.util.GeoPoint
 import org.osmdroid.views.MapView
 import org.osmdroid.views.overlay.Marker
@@ -52,6 +52,7 @@ class ActiveSessionFragment : Fragment(R.layout.fragment_active_session) {
     private var userNavMarker: Marker? = null
     private var previousGeoPoint: GeoPoint? = null
     private var lastBearing: Float = 0f
+    private var currentMapStyle = AppleMapHelper.MapStyle.STANDARD
 
     private val connection = object : ServiceConnection {
         override fun onServiceConnected(className: ComponentName, service: IBinder) {
@@ -75,9 +76,19 @@ class ActiveSessionFragment : Fragment(R.layout.fragment_active_session) {
         )
 
         mapView = view.findViewById<MapView>(R.id.mapView).apply {
-            setTileSource(TileSourceFactory.MAPNIK)
-            setMultiTouchControls(true)
+            AppleMapHelper.configureMapView(this, requireContext(), currentMapStyle)
             controller.setZoom(17.5)
+        }
+
+        view.findViewById<TextView?>(R.id.btnActiveMapStyle)?.setOnClickListener { btn ->
+            val map = mapView ?: return@setOnClickListener
+            currentMapStyle = if (currentMapStyle == AppleMapHelper.MapStyle.STANDARD) {
+                AppleMapHelper.MapStyle.SATELLITE
+            } else {
+                AppleMapHelper.MapStyle.STANDARD
+            }
+            (btn as? TextView)?.text = if (currentMapStyle == AppleMapHelper.MapStyle.STANDARD) "Map" else "Sat"
+            AppleMapHelper.applyStyle(map, requireContext(), currentMapStyle)
         }
 
         // Fetch last known location immediately so user sees their location right away
@@ -390,7 +401,10 @@ class ActiveSessionFragment : Fragment(R.layout.fragment_active_session) {
 
     override fun onResume() {
         super.onResume()
-        mapView?.onResume()
+        mapView?.let {
+            it.setUseDataConnection(AppleMapHelper.isOnline(requireContext()))
+            it.onResume()
+        }
     }
 
     override fun onPause() {
